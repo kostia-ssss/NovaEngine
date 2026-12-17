@@ -1,12 +1,15 @@
 from gameobject import GameObject
 from renderer import Renderer
+from physics import PhysicsWorld
 
 class Scene:
     def __init__(self):
         self.objects = []
+        self.physics = PhysicsWorld()
 
     def add_object(self, object: GameObject):
         self.objects.append(object)
+        self.physics.add_body(object)
 
     def remove_object(self, object: GameObject):
         self.objects.remove(object)
@@ -21,3 +24,4 @@ class Scene:
     def update_objects(self, window):
         for o in self.objects:
             o.update(window)
+        self.physics.update()

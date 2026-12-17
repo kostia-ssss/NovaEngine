@@ -21,6 +21,7 @@ glLoadIdentity()
 ground = GameObject("Ground", (0.5, 0.5, 0.5))
 ground.transform.set_position(Vec2(0, 500))
 ground.transform.scale = Vec2(800, 400)
+ground.rigidbody.use_gravity = False
 
 player = Player("Player", (1.0, 0.6, 0))
 player.transform.set_position(Vec2(200, 200))
