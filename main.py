@@ -18,26 +18,35 @@ glOrtho(0, 800, 600, 0, -1, 1)
 glMatrixMode(GL_MODELVIEW)
 glLoadIdentity()
 
+scene = Scene()
+
 ground = GameObject("Ground", (0.5, 0.5, 0.5))
 ground.transform.set_position(Vec2(0, 500))
 ground.transform.scale = Vec2(800, 400)
 ground.rigidbody.use_gravity = False
 
-player = Player("Player", (1.0, 0.6, 0))
+ground2 = GameObject("Ground2", (0.5, 0.5, 0.5))
+ground2.transform.set_position(Vec2(0, 0))
+ground2.transform.scale = Vec2(100, 800)
+ground2.rigidbody.use_gravity = False
+
+player = Player("Player", scene, (1.0, 0.6, 0))
 player.transform.set_position(Vec2(200, 200))
 player.transform.scale = Vec2(50, 50)
 
-enemy = Enemy("Enemy", (1.0, 0, 0))
-enemy.transform.set_position(Vec2(400, 300))
-enemy.transform.scale = Vec2(50, 50)
+# enemy = Enemy("Enemy", (1.0, 0, 0))
+# enemy.transform.set_position(Vec2(400, 300))
+# enemy.transform.scale = Vec2(50, 50)
 
 renderer = Renderer()
-scene = Scene()
+
 scene.add_object(player)
 scene.add_object(ground)
-scene.add_object(enemy)
+scene.add_object(ground2)
+# scene.add_object(enemy)
 
 while not glfw.window_should_close(window):
+    print(player.transform.position.y)
     glfw.poll_events()
 
     glClearColor(0.1, 0.1, 0.2, 1.0)

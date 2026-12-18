@@ -1,11 +1,13 @@
 from gameobject import GameObject
 from vec2 import Vec2
+from scene import Scene
 import glfw
 
 class Player(GameObject):
-    def __init__(self, name: str, color: tuple = (1, 1, 1), speed: float = 5):
+    def __init__(self, name: str, scene: Scene, color: tuple = (1, 1, 1), speed: float = 5):
         super().__init__(name, color)
         self.speed = speed
+        self.scene = scene
 
     def update(self, window):
         self.move(window)

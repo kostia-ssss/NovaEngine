@@ -1,15 +1,18 @@
 from gameobject import GameObject
 from renderer import Renderer
 from physics import PhysicsWorld
+from collision import CollisionWorld
 
 class Scene:
     def __init__(self):
         self.objects = []
         self.physics = PhysicsWorld()
+        self.collision = CollisionWorld()
 
     def add_object(self, object: GameObject):
         self.objects.append(object)
         self.physics.add_body(object)
+        self.collision.add_object(object)
 
     def remove_object(self, object: GameObject):
         self.objects.remove(object)
@@ -25,3 +28,4 @@ class Scene:
         for o in self.objects:
             o.update(window)
         self.physics.update()
+        self.collision.update_colliders()

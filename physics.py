@@ -4,7 +4,7 @@ from gameobject import GameObject
 
 class PhysicsWorld:
     def __init__(self):
-        self.gravity = Vec2(0, 9.81)
+        self.gravity = Vec2(0, 0.1)
         self.bodies = []
 
     def apply_gravity(self, rigidbody: Rigidbody):
