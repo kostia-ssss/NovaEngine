@@ -23,7 +23,7 @@ scene = Scene()
 
 ground = GameObject("Ground", (1, 1, 1), Texture("assets/grass.png"))
 ground.transform.set_position(Vec2(0, 500))
-ground.transform.scale = Vec2(800, 400)
+ground.transform.scale = Vec2(800, 300)
 ground.rigidbody.use_gravity = False
 
 ground2 = GameObject("Ground2", (1, 1, 1), Texture("assets/grass.png"))
@@ -31,7 +31,7 @@ ground2.transform.set_position(Vec2(0, 0))
 ground2.transform.scale = Vec2(100, 800)
 ground2.rigidbody.use_gravity = False
 
-player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"))
+player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"), 15)
 player.transform.set_position(Vec2(200, 200))
 player.transform.scale = Vec2(30, 60)
 

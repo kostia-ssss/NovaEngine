@@ -13,7 +13,6 @@ class Enemy(GameObject):
         if not self.initialized:
             self.start_x = self.transform.position.x
             self.initialized = True
-        print(self.direction)
         self.transform.translate(Vec2(self.speed * self.direction, 0))
         if self.transform.position.x >= self.start_x + self.length:
             self.direction = -1

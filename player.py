@@ -4,13 +4,16 @@ from scene import Scene
 import glfw
 
 class Player(GameObject):
-    def __init__(self, name: str, scene: Scene, color: tuple = (1, 1, 1), speed: float = 5, texture = None):
+    def __init__(self, name: str, scene: Scene, color: tuple = (1, 1, 1), speed: float = 5, texture = None, jump_force: float = 10):
         super().__init__(name, color, texture)
         self.speed = speed
+        self.jump_force = jump_force
         self.scene = scene
+        self.is_grounded = False
 
     def update(self, window):
         self.move(window)
+        self.jump(window)
 
     def move(self, window):
         dx = 0
@@ -20,3 +23,7 @@ class Player(GameObject):
         if glfw.get_key(window, glfw.KEY_A) == glfw.PRESS: dx = -self.speed
         if glfw.get_key(window, glfw.KEY_D) == glfw.PRESS: dx = self.speed
         self.transform.translate(Vec2(dx, dy))
+
+    def jump(self, window):
+        if glfw.get_key(window, glfw.KEY_SPACE) == glfw.PRESS and self.is_grounded: 
+            self.rigidbody.velocity.y -= self.jump_force

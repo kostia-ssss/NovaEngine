@@ -12,6 +12,7 @@ class CollisionWorld:
     def update_colliders(self):
         self.collisions.clear()
         for i, o1 in enumerate(self.objects):
+            if hasattr(o1, "is_grounded"): o1.is_grounded = False
             for o2 in self.objects[i + 1:]:
                 if o1.collider.enabled and o2.collider.enabled:
                     if o1.collider.intersects(o1, o2):
@@ -41,6 +42,7 @@ class CollisionWorld:
         if m == pen_up:
             dyn.transform.translate(Vec2(0, -pen_up))
             dyn.rigidbody.velocity.y = 0
+            if hasattr(dyn, "is_grounded"): dyn.is_grounded = True
         elif m == pen_down:
             dyn.transform.translate(Vec2(0, pen_down))
             dyn.rigidbody.velocity.y = 0

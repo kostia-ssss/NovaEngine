@@ -16,3 +16,6 @@ class Rigidbody:
 
     def update_position(self, transform: Transform):
         transform.position += self.velocity
+
+    def add_force(self, force: Vec2):
+        self.acceleration += force
