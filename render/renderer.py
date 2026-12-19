@@ -1,7 +1,7 @@
-from vec2 import Vec2
-from vec3 import Vec3
-from gameobject import GameObject
-from texture import Texture
+from math2d.vec2 import Vec2
+from math2d.vec3 import Vec3
+from objects.gameobject import GameObject
+from render.texture import Texture
 from OpenGL.GL import *
 
 def vec2_to_vec3(vector: Vec2):

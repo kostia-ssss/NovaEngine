@@ -1,7 +1,7 @@
-from transform import Transform
-from rigidbody import Rigidbody
-from collider import Collider
-from sprite_renderer import SpriteRenderer
+from components.transform import Transform
+from components.rigidbody import Rigidbody
+from physics.collider import Collider
+from components.sprite_renderer import SpriteRenderer
 
 class GameObject:
     def __init__(self, name: str, color: tuple = (1.0, 1.0, 1.0), texture = None):

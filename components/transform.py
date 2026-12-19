@@ -1,5 +1,5 @@
-from vec2 import Vec2
-from mat3 import Mat3
+from math2d.vec2 import Vec2
+from math2d.mat3 import Mat3
 
 class Transform:
     def __init__(self):

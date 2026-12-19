@@ -1,6 +1,6 @@
-from gameobject import GameObject
-from vec2 import Vec2
-from scene import Scene
+from objects.gameobject import GameObject
+from math2d.vec2 import Vec2
+from world.scene import Scene
 import glfw
 
 class Player(GameObject):

@@ -1,5 +1,5 @@
 import math
-from vec3 import Vec3
+from math2d.vec3 import Vec3
 
 class Mat3:
     def __init__(self, first_row, second_row, third_row):

@@ -1,7 +1,7 @@
-from gameobject import GameObject
-from renderer import Renderer
-from physics import PhysicsWorld
-from collision import CollisionWorld
+from objects.gameobject import GameObject
+from render.renderer import Renderer
+from physics.physics import PhysicsWorld
+from physics.collision import CollisionWorld
 
 class Scene:
     def __init__(self):

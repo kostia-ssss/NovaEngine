@@ -1,5 +1,5 @@
-from gameobject import GameObject
-from vec2 import Vec2
+from objects.gameobject import GameObject
+from math2d.vec2 import Vec2
 
 class Enemy(GameObject):
     def __init__(self, name: str, color: tuple = (1, 1, 1), speed: int = 3, length: int = 150, texture = None):

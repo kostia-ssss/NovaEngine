@@ -1,6 +1,6 @@
-from vec2 import Vec2
-from rigidbody import Rigidbody
-from gameobject import GameObject
+from math2d.vec2 import Vec2
+from components.rigidbody import Rigidbody
+from objects.gameobject import GameObject
 
 class PhysicsWorld:
     def __init__(self):

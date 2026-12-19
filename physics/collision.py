@@ -1,5 +1,5 @@
-from vec2 import Vec2
-from gameobject import GameObject
+from math2d.vec2 import Vec2
+from objects.gameobject import GameObject
 
 class CollisionWorld:
     def __init__(self):

@@ -1,5 +1,5 @@
-from vec2 import Vec2
-from transform import Transform
+from math2d.vec2 import Vec2
+from components.transform import Transform
 
 class Rigidbody:
     def __init__(self):

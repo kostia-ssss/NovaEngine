@@ -1,13 +1,13 @@
 import glfw
 from OpenGL.GL import *
-from gameobject import GameObject
-from renderer import Renderer
-from vec2 import Vec2
-from scene import Scene
-from player import Player
-from texture import Texture
-from enemy import Enemy
-from map import map
+from objects.gameobject import GameObject
+from render.renderer import Renderer
+from math2d.vec2 import Vec2
+from world.scene import Scene
+from objects.player import Player
+from render.texture import Texture
+from objects.enemy import Enemy
+from world.map import map
 
 glfw.init()
 window = glfw.create_window(800, 600, "Engine", None, None)
