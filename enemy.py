@@ -2,8 +2,8 @@ from gameobject import GameObject
 from vec2 import Vec2
 
 class Enemy(GameObject):
-    def __init__(self, name: str, color: tuple = (1, 1, 1), speed: int = 3, length: int = 150):
-        super().__init__(name, color)
+    def __init__(self, name: str, color: tuple = (1, 1, 1), speed: int = 3, length: int = 150, texture = None):
+        super().__init__(name, color, texture)
         self.speed = speed
         self.length = length
         self.direction = 1

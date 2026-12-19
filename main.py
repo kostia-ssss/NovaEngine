@@ -6,6 +6,7 @@ from vec2 import Vec2
 from scene import Scene
 from player import Player
 from texture import Texture
+from enemy import Enemy
 
 glfw.init()
 window = glfw.create_window(800, 600, "Engine", None, None)
@@ -20,12 +21,12 @@ glLoadIdentity()
 
 scene = Scene()
 
-ground = GameObject("Ground", (0.5, 0.5, 0.5), Texture("assets/grass.png"))
+ground = GameObject("Ground", (1, 1, 1), Texture("assets/grass.png"))
 ground.transform.set_position(Vec2(0, 500))
 ground.transform.scale = Vec2(800, 400)
 ground.rigidbody.use_gravity = False
 
-ground2 = GameObject("Ground2", (0.5, 0.5, 0.5), Texture("assets/grass.png"))
+ground2 = GameObject("Ground2", (1, 1, 1), Texture("assets/grass.png"))
 ground2.transform.set_position(Vec2(0, 0))
 ground2.transform.scale = Vec2(100, 800)
 ground2.rigidbody.use_gravity = False
@@ -34,16 +35,16 @@ player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"))
 player.transform.set_position(Vec2(200, 200))
 player.transform.scale = Vec2(30, 60)
 
-# enemy = Enemy("Enemy", (1.0, 0, 0))
-# enemy.transform.set_position(Vec2(400, 300))
-# enemy.transform.scale = Vec2(50, 50)
+enemy = Enemy("Enemy", (1, 1, 1), 3, 150, Texture("assets/mouse.png"))
+enemy.transform.set_position(Vec2(400, 300))
+enemy.transform.scale = Vec2(50, 50)
 
 renderer = Renderer()
 
 scene.add_object(player)
 scene.add_object(ground)
 scene.add_object(ground2)
-# scene.add_object(enemy)
+scene.add_object(enemy)
 
 while not glfw.window_should_close(window):
     glfw.poll_events()
