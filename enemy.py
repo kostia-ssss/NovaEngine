@@ -16,5 +16,7 @@ class Enemy(GameObject):
         self.transform.translate(Vec2(self.speed * self.direction, 0))
         if self.transform.position.x >= self.start_x + self.length:
             self.direction = -1
+            self.sprite_renderer.flip_x = True
         if self.transform.position.x < self.start_x:
             self.direction = 1
+            self.sprite_renderer.flip_x = False

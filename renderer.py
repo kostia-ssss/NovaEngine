@@ -15,7 +15,9 @@ class Renderer:
         glEnable(GL_BLEND)
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
 
-    def draw_rect(self, color: tuple, verts: list, texture: Texture):
+    def draw_rect(self, color: tuple, verts: list, texture: Texture, flip: Vec2):
+        flip_x, flip_y = flip.x, flip.y
+
         if texture == None:
             glDisable(GL_TEXTURE_2D)
         else:
@@ -24,18 +26,20 @@ class Renderer:
             
         glBegin(GL_QUADS)
         glColor3f(color[0], color[1], color[2])
-        glTexCoord2f(0, 0)
+        glTexCoord2f(flip_x, flip_y)
         glVertex2f(verts[0].x, verts[0].y)
-        glTexCoord2f(1, 0)
+        glTexCoord2f(1-flip_x, flip_y)
         glVertex2f(verts[1].x, verts[1].y)
-        glTexCoord2f(1, 1)
+        glTexCoord2f(1-flip_x, 1-flip_y)
         glVertex2f(verts[2].x, verts[2].y)
-        glTexCoord2f(0, 1)
+        glTexCoord2f(flip_x, 1-flip_y)
         glVertex2f(verts[3].x, verts[3].y)
         glEnd()
 
     def draw_object(self, object: GameObject):
         if object.visible and object.active:
+            flip_x, flip_y = int(object.sprite_renderer.flip_x), int(object.sprite_renderer.flip_y)
+
             M = object.transform.get_matrix()
             verts = [vec2_to_vec3(Vec2(0, 0)),
                      vec2_to_vec3(Vec2(1, 0)),
@@ -46,4 +50,4 @@ class Renderer:
             for v in verts:
                 transformed_verts.append(vec3_to_vec2(M.multiply_vector(v)))
 
-            self.draw_rect(object.color, transformed_verts, object.texture)
+            self.draw_rect(object.sprite_renderer.color, transformed_verts, object.sprite_renderer.texture, Vec2(flip_x, flip_y))
