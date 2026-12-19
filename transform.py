@@ -22,11 +22,3 @@ class Transform:
         R = Mat3.rotation(self.rotation)
         M = T.multiply(R.multiply(S))
         return M
-
-transform = Transform()
-transform.set_position(Vec2(10, 20))
-transform.scale = Vec2(2, 3)
-transform.rotation = 90
-
-matrix = transform.get_matrix()
-print(matrix)

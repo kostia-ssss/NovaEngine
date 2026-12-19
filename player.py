@@ -4,8 +4,8 @@ from scene import Scene
 import glfw
 
 class Player(GameObject):
-    def __init__(self, name: str, scene: Scene, color: tuple = (1, 1, 1), speed: float = 5):
-        super().__init__(name, color)
+    def __init__(self, name: str, scene: Scene, color: tuple = (1, 1, 1), speed: float = 5, texture = None):
+        super().__init__(name, color, texture)
         self.speed = speed
         self.scene = scene
 

@@ -1,6 +1,7 @@
 from vec2 import Vec2
 from vec3 import Vec3
 from gameobject import GameObject
+from texture import Texture
 from OpenGL.GL import *
 
 def vec2_to_vec3(vector: Vec2):
@@ -11,14 +12,25 @@ def vec3_to_vec2(vector: Vec3):
 
 class Renderer:
     def __init__(self):
-        pass
+        glEnable(GL_BLEND)
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
 
-    def draw_rect(self, color: tuple, verts: list):
+    def draw_rect(self, color: tuple, verts: list, texture: Texture):
+        if texture == None:
+            glDisable(GL_TEXTURE_2D)
+        else:
+            glEnable(GL_TEXTURE_2D)
+            glBindTexture(GL_TEXTURE_2D, texture.texture_id)
+            
         glBegin(GL_QUADS)
         glColor3f(color[0], color[1], color[2])
+        glTexCoord2f(0, 0)
         glVertex2f(verts[0].x, verts[0].y)
+        glTexCoord2f(1, 0)
         glVertex2f(verts[1].x, verts[1].y)
+        glTexCoord2f(1, 1)
         glVertex2f(verts[2].x, verts[2].y)
+        glTexCoord2f(0, 1)
         glVertex2f(verts[3].x, verts[3].y)
         glEnd()
 
@@ -34,4 +46,4 @@ class Renderer:
             for v in verts:
                 transformed_verts.append(vec3_to_vec2(M.multiply_vector(v)))
 
-            self.draw_rect(object.color, transformed_verts)
+            self.draw_rect(object.color, transformed_verts, object.texture)

@@ -5,7 +5,7 @@ from renderer import Renderer
 from vec2 import Vec2
 from scene import Scene
 from player import Player
-from enemy import Enemy
+from texture import Texture
 
 glfw.init()
 window = glfw.create_window(800, 600, "Engine", None, None)
@@ -20,19 +20,19 @@ glLoadIdentity()
 
 scene = Scene()
 
-ground = GameObject("Ground", (0.5, 0.5, 0.5))
+ground = GameObject("Ground", (0.5, 0.5, 0.5), Texture("assets/grass.png"))
 ground.transform.set_position(Vec2(0, 500))
 ground.transform.scale = Vec2(800, 400)
 ground.rigidbody.use_gravity = False
 
-ground2 = GameObject("Ground2", (0.5, 0.5, 0.5))
+ground2 = GameObject("Ground2", (0.5, 0.5, 0.5), Texture("assets/grass.png"))
 ground2.transform.set_position(Vec2(0, 0))
 ground2.transform.scale = Vec2(100, 800)
 ground2.rigidbody.use_gravity = False
 
-player = Player("Player", scene, (1.0, 0.6, 0))
+player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"))
 player.transform.set_position(Vec2(200, 200))
-player.transform.scale = Vec2(50, 50)
+player.transform.scale = Vec2(30, 60)
 
 # enemy = Enemy("Enemy", (1.0, 0, 0))
 # enemy.transform.set_position(Vec2(400, 300))
@@ -46,10 +46,9 @@ scene.add_object(ground2)
 # scene.add_object(enemy)
 
 while not glfw.window_should_close(window):
-    print(player.transform.position.y)
     glfw.poll_events()
 
-    glClearColor(0.1, 0.1, 0.2, 1.0)
+    glClearColor(0.1, 0.0, 0.2, 1.0)
     glClear(GL_COLOR_BUFFER_BIT)
 
     scene.render_objects(renderer)
