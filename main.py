@@ -7,6 +7,7 @@ from scene import Scene
 from player import Player
 from texture import Texture
 from enemy import Enemy
+from map import map
 
 glfw.init()
 window = glfw.create_window(800, 600, "Engine", None, None)
@@ -21,15 +22,38 @@ glLoadIdentity()
 
 scene = Scene()
 
-ground = GameObject("Ground", (1, 1, 1), Texture("assets/grass.png"))
-ground.transform.set_position(Vec2(0, 500))
-ground.transform.scale = Vec2(800, 300)
-ground.rigidbody.use_gravity = False
+# ground = GameObject("Ground", (1, 1, 1), Texture("assets/grass.png"))
+# ground.transform.set_position(Vec2(0, 500))
+# ground.transform.scale = Vec2(800, 300)
+# ground.rigidbody.use_gravity = False
 
-ground2 = GameObject("Ground2", (1, 1, 1), Texture("assets/grass.png"))
-ground2.transform.set_position(Vec2(0, 0))
-ground2.transform.scale = Vec2(100, 800)
-ground2.rigidbody.use_gravity = False
+# ground2 = GameObject("Ground2", (1, 1, 1), Texture("assets/grass.png"))
+# ground2.transform.set_position(Vec2(0, 0))
+# ground2.transform.scale = Vec2(100, 800)
+# ground2.rigidbody.use_gravity = False
+
+block_size = 50
+for y, row in enumerate(map):
+    for x, item in enumerate(row):
+        if item == 1:
+            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-0.png"))
+            g.transform.set_position(Vec2(x*50, y*50))
+            g.transform.scale = Vec2(block_size, block_size)
+            g.rigidbody.use_gravity = False
+            scene.add_object(g)
+        elif item == 2:
+            g = GameObject("Ground", (1, 1, 1), Texture("assets/ground.png"))
+            g.transform.set_position(Vec2(x*50, y*50))
+            g.transform.scale = Vec2(block_size, block_size)
+            g.rigidbody.use_gravity = False
+            scene.add_object(g)
+        elif item == 3:
+            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-90.png"))
+            g.transform.set_position(Vec2(x*50, y*50))
+            g.transform.scale = Vec2(block_size, block_size)
+            g.rigidbody.use_gravity = False
+            scene.add_object(g)
+        
 
 player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"), 15)
 player.transform.set_position(Vec2(200, 200))
@@ -42,8 +66,8 @@ enemy.transform.scale = Vec2(50, 50)
 renderer = Renderer()
 
 scene.add_object(player)
-scene.add_object(ground)
-scene.add_object(ground2)
+# scene.add_object(ground)
+# scene.add_object(ground2)
 scene.add_object(enemy)
 
 while not glfw.window_should_close(window):

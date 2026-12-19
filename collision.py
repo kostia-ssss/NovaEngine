@@ -11,8 +11,12 @@ class CollisionWorld:
     
     def update_colliders(self):
         self.collisions.clear()
+
+        for o in self.objects:
+            if hasattr(o, "is_grounded"):
+                o.is_grounded = False
+
         for i, o1 in enumerate(self.objects):
-            if hasattr(o1, "is_grounded"): o1.is_grounded = False
             for o2 in self.objects[i + 1:]:
                 if o1.collider.enabled and o2.collider.enabled:
                     if o1.collider.intersects(o1, o2):
