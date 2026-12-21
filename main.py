@@ -39,31 +39,31 @@ block_size = 50
 for y, row in enumerate(map):
     for x, item in enumerate(row):
         if item == 1:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-0.png"))
-            setup_block()
-        elif item == 2:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/ground.png"))
-            setup_block()
-        elif item == 3:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-90.png"))
-            setup_block()
-        elif item == 4:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-180.png"))
-            setup_block()
-        elif item == 5:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-270.png"))
-            setup_block()
-        elif item == 6:
             g = GameObject("Ground", (1, 1, 1), Texture("assets/grass_corner-0.png"))
             setup_block()
-        elif item == 7:
+        elif item == 2:
             g = GameObject("Ground", (1, 1, 1), Texture("assets/grass_corner-90.png"))
             setup_block()
-        elif item == 8:
+        elif item == 3:
             g = GameObject("Ground", (1, 1, 1), Texture("assets/grass_corner-180.png"))
             setup_block()
-        elif item == 9:
+        elif item == 4:
             g = GameObject("Ground", (1, 1, 1), Texture("assets/grass_corner-270.png"))
+            setup_block()
+        elif item == 5:
+            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-0.png"))
+            setup_block()
+        elif item == 6:
+            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-90.png"))
+            setup_block()
+        elif item == 7:
+            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-180.png"))
+            setup_block()
+        elif item == 8:
+            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-270.png"))
+            setup_block()
+        elif item == 9:
+            g = GameObject("Ground", (1, 1, 1), Texture("assets/ground.png"))
             setup_block()
         
 

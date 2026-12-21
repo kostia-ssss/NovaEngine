@@ -17,25 +17,17 @@ class Camera:
         return (screen_position - (self.viewport / 2)) / self.zoom + self.position
 
     def follow(self, target: GameObject):
-        orig = self.position
         follow_speed = 0.1
         pos = target.transform.position + target.transform.scale / 2
-        direction = pos - self.position
-        movement = direction * follow_speed
-        self.position += movement
+        self.position = self.position + (pos - self.position) * follow_speed
+        self.clamp()
 
-        if not self.check_bounds():
-            self.position = orig
+    def clamp(self):
+        half = self.viewport / self.zoom / 2
+        self.position.x = max(self.position.x, half.x)
+        self.position.y = max(self.position.y, half.y)
 
     def set_zoom(self, value: float):
-        if value > 0.25 and value < 3:
+        if 0.25 < value < 3:
             self.zoom = value
-
-    def check_bounds(self):
-        visible_size = self.viewport / self.zoom
-        top_left = self.position - (visible_size / 2)
-
-        if top_left.x >= 0 and top_left.y >= 0:
-            return True
-        else:
-            return False
+            self.clamp()
