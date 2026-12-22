@@ -31,3 +31,22 @@ class Camera:
         if 0.25 < value < 3:
             self.zoom = value
             self.clamp()
+
+    def is_visible(self, obj):
+        left = obj.transform.position.x
+        top = obj.transform.position.y
+        right = left + obj.transform.scale.x
+        bottom = top + obj.transform.scale.y
+
+        # Межі камери
+        cam_left = self.position.x - self.viewport.x / (2 * self.zoom)
+        cam_top = self.position.y - self.viewport.y / (2 * self.zoom)
+        cam_right = self.position.x + self.viewport.x / (2 * self.zoom)
+        cam_bottom = self.position.y + self.viewport.y / (2 * self.zoom)
+
+        return (
+            right > cam_left and
+            left < cam_right and
+            bottom > cam_top and
+            top < cam_bottom
+        )

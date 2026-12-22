@@ -2,6 +2,7 @@ from objects.gameobject import GameObject
 from render.renderer import Renderer
 from physics.physics import PhysicsWorld
 from physics.collision import CollisionWorld
+from render.camera import Camera
 
 class Scene:
     def __init__(self):
@@ -30,12 +31,14 @@ class Scene:
         self.dyn_objects.clear()
         self.stat_objects.clear()
 
-    def render_objects(self, renderer: Renderer):
+    def render_objects(self, renderer: Renderer, camera: Camera):
         for o in self.stat_objects:
-            renderer.draw_object(o)
+            if camera.is_visible(o):
+                renderer.draw_object(o)
 
         for o in self.dyn_objects:
-            renderer.draw_object(o)
+            if camera.is_visible(o):
+                renderer.draw_object(o)
 
     def update_objects(self, window):
         for o in self.dyn_objects:

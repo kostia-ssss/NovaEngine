@@ -50,34 +50,9 @@ textures = {
 block_size = 50
 for y, row in enumerate(map):
     for x, item in enumerate(row):
-        if item == 1:
+        if item != 0:
             g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
-        elif item == 2:
-            g = GameObject("Ground", (1, 1, 1), textures[item])
-            setup_block()
-        elif item == 3:
-            g = GameObject("Ground", (1, 1, 1), textures[item])
-            setup_block()
-        elif item == 4:
-            g = GameObject("Ground", (1, 1, 1), textures[item])
-            setup_block()
-        elif item == 5:
-            g = GameObject("Ground", (1, 1, 1), textures[item])
-            setup_block()
-        elif item == 6:
-            g = GameObject("Ground", (1, 1, 1), textures[item])
-            setup_block()
-        elif item == 7:
-            g = GameObject("Ground", (1, 1, 1), textures[item])
-            setup_block()
-        elif item == 8:
-            g = GameObject("Ground", (1, 1, 1), textures[item])
-            setup_block()
-        elif item == 9:
-            g = GameObject("Ground", (1, 1, 1), textures[item])
-            setup_block()
-        
 
 player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"), 15)
 player.transform.set_position(Vec2(3000, 200))
@@ -87,7 +62,7 @@ enemy = Enemy("Enemy", (1, 1, 1), 3, 150, Texture("assets/mouse.png"))
 enemy.transform.set_position(Vec2(3400, 300))
 enemy.transform.scale = Vec2(50, 50)
 
-camera = Camera(Vec2(400, 300))
+camera = Camera(Vec2(3400, 300))
 renderer = Renderer(camera)
 
 scene.add_dynamic_object(player)
@@ -95,17 +70,30 @@ scene.add_dynamic_object(enemy)
 
 glfw.set_scroll_callback(window, scroll_callback)
 
+prev_time = glfw.get_time()
+frame_count = 0
+
 while not glfw.window_should_close(window):
     glfw.poll_events()
 
     glClearColor(0.1, 0.0, 0.2, 1.0)
     glClear(GL_COLOR_BUFFER_BIT)
 
-    scene.render_objects(renderer)
+    scene.render_objects(renderer, camera)
     scene.update_objects(window)
     camera.follow(player)
 
-    
+    frame_count += 1
+    current_time = glfw.get_time()
+    elapsed = current_time - prev_time
+
+    if elapsed >= 1.0:
+        fps = frame_count / elapsed
+        glfw.set_window_title(window, f"PyOpenGL - FPS: {fps:.1f}")
+        frame_count = 0
+        prev_time = current_time
+
+        print(f"FPS: {round(fps)}")
 
     glfw.swap_buffers(window)
 
