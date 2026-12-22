@@ -3,21 +3,25 @@ from objects.gameobject import GameObject
 
 class CollisionWorld:
     def __init__(self):
-        self.objects = []
+        self.dyn_objects = []
+        self.stat_objects = []
         self.collisions = []
 
-    def add_object(self, object: GameObject):
-        self.objects.append(object)
+    def add_static_object(self, object: GameObject):
+        self.stat_objects.append(object)
+
+    def add_dynamic_object(self, object: GameObject):
+        self.dyn_objects.append(object) 
     
     def update_colliders(self):
         self.collisions.clear()
 
-        for o in self.objects:
+        for o in self.dyn_objects:
             if hasattr(o, "is_grounded"):
                 o.is_grounded = False
 
-        for i, o1 in enumerate(self.objects):
-            for o2 in self.objects[i + 1:]:
+        for i, o1 in enumerate(self.dyn_objects):
+            for o2 in self.stat_objects:
                 if o1.collider.enabled and o2.collider.enabled:
                     if o1.collider.intersects(o1, o2):
                         self.collisions.append((o1, o2))

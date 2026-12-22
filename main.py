@@ -31,55 +31,67 @@ def setup_block():
     g.transform.set_position(Vec2(x*50, y*50))
     g.transform.scale = Vec2(block_size, block_size)
     g.rigidbody.use_gravity = False
-    scene.add_object(g)
+    scene.add_static_object(g)
 
 scene = Scene()
+
+textures = {
+    1: Texture("assets/grass_corner-0.png"),
+    2: Texture("assets/grass_corner-90.png"),
+    3: Texture("assets/grass_corner-180.png"),
+    4: Texture("assets/grass_corner-270.png"),
+    5: Texture("assets/grass-0.png"),
+    6: Texture("assets/grass-90.png"),
+    7: Texture("assets/grass-180.png"),
+    8: Texture("assets/grass-270.png"),
+    9: Texture("assets/ground.png")
+}
 
 block_size = 50
 for y, row in enumerate(map):
     for x, item in enumerate(row):
         if item == 1:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass_corner-0.png"))
+            g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
         elif item == 2:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass_corner-90.png"))
+            g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
         elif item == 3:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass_corner-180.png"))
+            g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
         elif item == 4:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass_corner-270.png"))
+            g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
         elif item == 5:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-0.png"))
+            g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
         elif item == 6:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-90.png"))
+            g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
         elif item == 7:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-180.png"))
+            g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
         elif item == 8:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/grass-270.png"))
+            g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
         elif item == 9:
-            g = GameObject("Ground", (1, 1, 1), Texture("assets/ground.png"))
+            g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
         
 
 player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"), 15)
-player.transform.set_position(Vec2(200, 200))
+player.transform.set_position(Vec2(3000, 200))
 player.transform.scale = Vec2(30, 60)
 
 enemy = Enemy("Enemy", (1, 1, 1), 3, 150, Texture("assets/mouse.png"))
-enemy.transform.set_position(Vec2(400, 300))
+enemy.transform.set_position(Vec2(3400, 300))
 enemy.transform.scale = Vec2(50, 50)
 
 camera = Camera(Vec2(400, 300))
 renderer = Renderer(camera)
 
-scene.add_object(player)
-scene.add_object(enemy)
+scene.add_dynamic_object(player)
+scene.add_dynamic_object(enemy)
 
 glfw.set_scroll_callback(window, scroll_callback)
 

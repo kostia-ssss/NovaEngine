@@ -5,27 +5,41 @@ from physics.collision import CollisionWorld
 
 class Scene:
     def __init__(self):
-        self.objects = []
+        self.dyn_objects = []
+        self.stat_objects = []
         self.physics = PhysicsWorld()
         self.collision = CollisionWorld()
 
-    def add_object(self, object: GameObject):
-        self.objects.append(object)
+    def add_static_object(self, object: GameObject):
+        self.stat_objects.append(object)
         self.physics.add_body(object)
-        self.collision.add_object(object)
+        self.collision.add_static_object(object)
+
+    def add_dynamic_object(self, object: GameObject):
+        self.dyn_objects.append(object)
+        self.physics.add_body(object)
+        self.collision.add_dynamic_object(object)
 
     def remove_object(self, object: GameObject):
-        self.objects.remove(object)
+        if object in self.dyn_objects:
+            self.dyn_objects.remove(object)
+        elif object in self.stat_objects:
+            self.stat_objects.remove(object)
 
     def clear(self):
-        self.objects.clear()
+        self.dyn_objects.clear()
+        self.stat_objects.clear()
 
     def render_objects(self, renderer: Renderer):
-        for o in self.objects:
+        for o in self.stat_objects:
+            renderer.draw_object(o)
+
+        for o in self.dyn_objects:
             renderer.draw_object(o)
 
     def update_objects(self, window):
-        for o in self.objects:
+        for o in self.dyn_objects:
             o.update(window)
+
         self.physics.update()
         self.collision.update_colliders()
