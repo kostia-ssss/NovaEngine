@@ -8,6 +8,7 @@ from objects.player import Player
 from render.texture import Texture
 from objects.enemy import Enemy
 from world.map import map
+from world.enemies_map import enemies_map
 from render.camera import Camera
 
 glfw.init()
@@ -54,19 +55,22 @@ for y, row in enumerate(map):
             g = GameObject("Ground", (1, 1, 1), textures[item])
             setup_block()
 
+for y, row in enumerate(enemies_map):
+    for x, item in enumerate(row):
+        if item != 0:
+            e = Enemy("Enemy", (1, 1, 1), 3, item*150, Texture("assets/mouse.png"))
+            e.transform.set_position(Vec2(x*50, y*50))
+            e.transform.scale = Vec2(block_size, block_size)
+            scene.add_dynamic_object(e)
+
 player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"), 15)
 player.transform.set_position(Vec2(3000, 200))
 player.transform.scale = Vec2(30, 60)
-
-enemy = Enemy("Enemy", (1, 1, 1), 3, 150, Texture("assets/mouse.png"))
-enemy.transform.set_position(Vec2(3400, 300))
-enemy.transform.scale = Vec2(50, 50)
 
 camera = Camera(Vec2(3400, 300))
 renderer = Renderer(camera)
 
 scene.add_dynamic_object(player)
-scene.add_dynamic_object(enemy)
 
 glfw.set_scroll_callback(window, scroll_callback)
 
