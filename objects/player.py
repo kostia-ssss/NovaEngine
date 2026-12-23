@@ -31,6 +31,8 @@ class Player(GameObject):
         if glfw.get_key(window, glfw.KEY_D) == glfw.PRESS: 
             dx = self.speed
             self.sprite_renderer.flip_x = False
+        if glfw.get_key(window, glfw.KEY_R) == glfw.PRESS: # ! ТІЛЬКИ ДЛЯ ТЕСТУ
+            self.die()
         self.transform.translate(Vec2(dx, dy))
 
     def jump(self, window):

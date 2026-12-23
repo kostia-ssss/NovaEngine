@@ -65,19 +65,19 @@ for y, row in enumerate(enemies_map):
             scene.add_dynamic_object(e)
 
 player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"), 15)
-player.transform.set_position(Vec2(3000, 600))
+player.transform.set_position(Vec2(3500, 300))
 player.transform.scale = Vec2(30, 60)
 
-kill_zone = KillObject("KillZone", (1, 0, 0))
-kill_zone.transform.set_position(Vec2(3200, 800))
-kill_zone.transform.scale = Vec2(50, 50)
-kill_zone.rigidbody.use_gravity = False
+# kill_zone = KillObject("KillZone", (1, 0, 0))
+# kill_zone.transform.set_position(Vec2(3200, 800))
+# kill_zone.transform.scale = Vec2(50, 50)
+# kill_zone.rigidbody.use_gravity = False
 
 camera = Camera(Vec2(3400, 500))
 renderer = Renderer(camera)
 
 scene.add_dynamic_object(player)
-scene.add_static_object(kill_zone)
+# scene.add_static_object(kill_zone)
 
 glfw.set_scroll_callback(window, scroll_callback)
 
@@ -94,7 +94,7 @@ while not glfw.window_should_close(window):
     scene.update_objects(window)
     camera.follow(player)
 
-    kill_zone.update_kill(scene.dyn_objects)
+    # kill_zone.update_kill(scene.dyn_objects)
 
     frame_count += 1
     current_time = glfw.get_time()
