@@ -1,15 +1,16 @@
 import glfw
 from OpenGL.GL import *
 from objects.gameobject import GameObject
-from render.renderer import Renderer
-from math2d.vec2 import Vec2
-from world.scene import Scene
 from objects.player import Player
-from render.texture import Texture
+from objects.killobject import KillObject
 from objects.enemy import Enemy
 from world.map import map
 from world.enemies_map import enemies_map
+from world.scene import Scene
 from render.camera import Camera
+from render.texture import Texture
+from render.renderer import Renderer
+from math2d.vec2 import Vec2
 
 glfw.init()
 window = glfw.create_window(800, 600, "Engine", None, None)
@@ -64,13 +65,19 @@ for y, row in enumerate(enemies_map):
             scene.add_dynamic_object(e)
 
 player = Player("Player", scene, (1, 1, 1), 5, Texture("assets/player.png"), 15)
-player.transform.set_position(Vec2(3000, 200))
+player.transform.set_position(Vec2(3000, 600))
 player.transform.scale = Vec2(30, 60)
 
-camera = Camera(Vec2(3400, 300))
+kill_zone = KillObject("KillZone", (1, 0, 0))
+kill_zone.transform.set_position(Vec2(3200, 800))
+kill_zone.transform.scale = Vec2(50, 50)
+kill_zone.rigidbody.use_gravity = False
+
+camera = Camera(Vec2(3400, 500))
 renderer = Renderer(camera)
 
 scene.add_dynamic_object(player)
+scene.add_static_object(kill_zone)
 
 glfw.set_scroll_callback(window, scroll_callback)
 
@@ -86,6 +93,8 @@ while not glfw.window_should_close(window):
     scene.render_objects(renderer, camera)
     scene.update_objects(window)
     camera.follow(player)
+
+    kill_zone.update_kill(scene.dyn_objects)
 
     frame_count += 1
     current_time = glfw.get_time()

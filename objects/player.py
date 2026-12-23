@@ -10,8 +10,13 @@ class Player(GameObject):
         self.jump_force = jump_force
         self.scene = scene
         self.is_grounded = False
+        self.initialized = False
+        self.reset_pos = Vec2(0, 0)
 
     def update(self, window):
+        if not self.initialized:
+            self.reset_pos = self.transform.position
+            self.initialized = True
         self.move(window)
         self.jump(window)
 
@@ -31,3 +36,6 @@ class Player(GameObject):
     def jump(self, window):
         if glfw.get_key(window, glfw.KEY_SPACE) == glfw.PRESS and self.is_grounded: 
             self.rigidbody.velocity.y -= self.jump_force
+
+    def die(self):
+        self.transform.set_position(self.reset_pos)
